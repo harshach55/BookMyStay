@@ -2,35 +2,36 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
+ * =====================================================
  * CLASS - RoomInventory
+ * =====================================================
  *
- * Use Case 3: Centralized Room Inventory Management
+ * Centralized inventory using HashMap
  */
 public class RoomInventory {
 
-    // Stores availability count for each room type
-    private Map<String, Integer> roomAvailability;
+    private Map<String, Integer> availability;
 
-    // Constructor
     public RoomInventory() {
-        roomAvailability = new HashMap<>();
-        initializeInventory();
+        availability = new HashMap<>();
+
+        // Initialize inventory
+        availability.put("Single", 5);
+        availability.put("Double", 3);
+        availability.put("Suite", 2);
     }
 
-    // Initialize default inventory
-    private void initializeInventory() {
-        roomAvailability.put("Single", 5);
-        roomAvailability.put("Double", 3);
-        roomAvailability.put("Suite", 2);
+    public int getAvailability(String roomType) {
+        return availability.get(roomType);
     }
 
-    // Get full availability map
-    public Map<String, Integer> getRoomAvailability() {
-        return roomAvailability;
-    }
-
-    // Update availability
     public void updateAvailability(String roomType, int count) {
-        roomAvailability.put(roomType, count);
+        availability.put(roomType, count);
+    }
+
+    public void displayInventory() {
+        for (String type : availability.keySet()) {
+            System.out.println(type + " Rooms Available: " + availability.get(type));
+        }
     }
 }
